@@ -1,0 +1,4 @@
+* text=auto
+# cmd.exe needs CRLF: LF-only batch files break labels/goto (also applies to GitHub "Download ZIP")
+*.bat text eol=crlf
+*.onnx binary

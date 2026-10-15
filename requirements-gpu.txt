@@ -1,0 +1,3 @@
+# CUDA runtime for faster-whisper on NVIDIA GPUs (installed automatically by setup.bat when nvidia-smi is found)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12>=9,<10

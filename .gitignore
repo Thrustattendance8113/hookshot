@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+.uv-python/
+__pycache__/
+*.pyc
+.gradio/
+
+# downloaded videos, transcripts and rendered clips
+jobs/
+
+# models are downloaded by setup.bat / on first run
+models/
+
+# local launchers from before the rename
+Start Viral Clipper.bat
