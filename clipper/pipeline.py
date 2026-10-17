@@ -7,6 +7,7 @@ from .audio import load_loudness
 from .download import fetch, section
 from .picker import find_clips
 from .render import render_clip
+from .thumbnail import make_thumbnails
 from .transcribe import transcribe
 from .utils import fmt_time, probe, slugify
 
@@ -19,7 +20,8 @@ def _link(url: str, t: float) -> str:
 
 def run(url: str, num_clips: int = 5, min_len: float = 15, max_len: float = 60, layout: str = "auto",
         captions: bool = True, hook: bool = True, whisper_model: str = "large-v3-turbo",
-        llm_model: str = "qwen3:8b", brand_safe: bool = True, log=print) -> tuple[list[dict], list[dict], Path]:
+        llm_model: str = "qwen3:8b", brand_safe: bool = True, thumbnails: bool = True,
+        log=print) -> tuple[list[dict], list[dict], Path]:
     t0 = time.time()
     log("Step 1/4 - Getting the video")
     src = fetch(url, log=log)
@@ -53,7 +55,14 @@ def run(url: str, num_clips: int = 5, min_len: float = 15, max_len: float = 60, 
             continue
         used = render_clip(media, probe(media), c, segments, out_dir / name, layout, captions, hook,
                            src_offset=offset, log=log)
-        results.append({**c.to_dict(), "file": str(out_dir / name), "layout": used,
+        thumbs = {}
+        if thumbnails:
+            try:
+                thumbs = make_thumbnails(media, c.start - offset, c.end - c.start, c.thumb_text or c.hook or c.title,
+                                         out_dir, Path(name).stem, loudness, c.start)
+            except Exception as e:  # a thumbnail problem shouldn't lose the clip
+                log(f"      thumbnails failed: {e}")
+        results.append({**c.to_dict(), "file": str(out_dir / name), "layout": used, "thumbnails": thumbs,
                         "source_link": _link(src.url, c.start)})
     others = [{**r.to_dict(), "source_link": _link(src.url, r.start)} for r in runners]
 

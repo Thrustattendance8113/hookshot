@@ -46,6 +46,8 @@ if not exist "%OLLAMA%" for /f "delims=" %%i in ('where ollama 2^>nul') do set "
 echo.
 echo [2/6] Python 3.12 environment...
 set "UV_PYTHON_INSTALL_DIR=%~dp0.uv-python"
+rem copy instead of hard-linking from uv's cache: links across drives (cache on C:, Hookshot on D:/F:) can leave broken package metadata
+set "UV_LINK_MODE=copy"
 if not exist ".venv\Scripts\python.exe" (
   "%UV%" venv --python 3.12 .venv || goto :fail
 ) else (
@@ -84,8 +86,9 @@ if errorlevel 1 (
 
 :step6
 echo.
-echo [6/6] Face detection model...
+echo [6/6] Face detection + person cutout models (thumbnails, about 175 MB)...
 ".venv\Scripts\python.exe" -c "import requests,pathlib;p=pathlib.Path('models/face_detection_yunet_2023mar.onnx');p.parent.mkdir(exist_ok=True);p.exists() or p.write_bytes(requests.get('https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx',timeout=60).content)" || goto :fail
+".venv\Scripts\python.exe" -c "import requests,pathlib;p=pathlib.Path('models/u2net_human_seg.onnx');p.exists() or p.write_bytes(requests.get('https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx',timeout=600).content)" || goto :fail
 
 echo.
 echo  Setup complete! Double-click "Start Hookshot.bat" to launch.

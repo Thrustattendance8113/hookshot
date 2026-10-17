@@ -34,6 +34,10 @@ CSS = """
 .vc-tags{font-size:12px;opacity:.75}
 .vc-runners{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .vc-runners td,.vc-runners th{padding:6px 8px;border-bottom:1px solid var(--border-color-primary);text-align:left;vertical-align:top}
+.vc-thumbs{display:flex;gap:6px;align-items:flex-end}
+.vc-thumbs a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--border-color-primary)}
+.vc-thumbs img{display:block;height:120px}
+.vc-thumbs a.yt img{height:68px}
 .vc-pill{display:inline-block;min-width:34px;text-align:center;padding:2px 6px;border-radius:9px;color:#fff;font-weight:700}
 </style>
 """
@@ -45,6 +49,18 @@ def _color(v: float) -> str:
 
 def _file_url(path: str) -> str:
     return "/gradio_api/file=" + quote(path.replace("\\", "/"))
+
+
+def _thumb_strip(r: dict) -> str:
+    t = r.get("thumbnails") or {}
+    if not t:
+        return ""
+    imgs = "".join(f"<a href='{_file_url(p)}' target='_blank' title='Cover {i} (1080x1920)'><img src='{_file_url(p)}'></a>"
+                   for i, p in enumerate(t.get("covers", []), 1))
+    if t.get("youtube"):
+        imgs += (f"<a class='yt' href='{_file_url(t['youtube'])}' target='_blank' title='YouTube thumbnail (1280x720)'>"
+                 f"<img src='{_file_url(t['youtube'])}'></a>")
+    return f"<div class='vc-meta'>Thumbnails (click to open full size)</div><div class='vc-thumbs'>{imgs}</div>"
 
 
 def render_cards(results: list, runners: list, out_dir) -> str:
@@ -72,6 +88,7 @@ def render_cards(results: list, runners: list, out_dir) -> str:
     {f"<p class='vc-why'>AI: {html.escape(r['reason'])}</p>" if r["reason"] else ""}
     {bars}
     <div class='vc-tags'>{tags}</div>
+    {_thumb_strip(r)}
   </div>
 </div>""")
     out = CSS + "<div class='vc-grid'>" + "".join(cards) + "</div>"
@@ -89,7 +106,7 @@ def render_cards(results: list, runners: list, out_dir) -> str:
     return out
 
 
-def process(url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe):
+def process(url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe, thumbnails):
     if not url.strip():
         yield "Paste a YouTube link first.", "", None
         return
@@ -105,7 +122,8 @@ def process(url, num_clips, min_len, max_len, layout, captions, hook, whisper_mo
     def work():
         try:
             box["result"] = run(url, int(num_clips), min_len, max_len, layout, captions, hook,
-                                whisper_model, llm_model.strip() or "qwen3:8b", brand_safe, log=log)
+                                whisper_model, llm_model.strip() or "qwen3:8b", brand_safe,
+                                thumbnails, log=log)
         except Exception as e:
             log(f"ERROR: {e}")
             traceback.print_exc()
@@ -121,6 +139,8 @@ def process(url, num_clips, min_len, max_len, layout, captions, hook, whisper_mo
         return
     results, runners, out_dir = box["result"]
     files = [r["file"] for r in results] + [str(out_dir / "post_captions.txt")]
+    files += [p for r in results for p in (r.get("thumbnails") or {}).get("covers", [])]
+    files += [r["thumbnails"]["youtube"] for r in results if (r.get("thumbnails") or {}).get("youtube")]
     yield "\n".join(lines[-40:]), render_cards(results, runners, out_dir), files
 
 
@@ -143,6 +163,8 @@ with gr.Blocks(title="Hookshot") as demo:
             hook = gr.Checkbox(value=True, label="Hook title at start")
             brand_safe = gr.Checkbox(value=True, label="Brand-safe scoring",
                                      info="Lower scores for slurs / explicit content that platforms limit")
+            thumbnails = gr.Checkbox(value=True, label="Thumbnails",
+                                     info="3 vertical covers + a YouTube thumbnail per clip")
         with gr.Row():
             whisper_model = gr.Dropdown(["large-v3-turbo", "large-v3", "medium"], value="large-v3-turbo",
                                         label="Speech model", info="large-v3 = most accurate, about 3x slower")
@@ -151,7 +173,7 @@ with gr.Blocks(title="Hookshot") as demo:
     preview = gr.HTML()
     files = gr.File(label="Download", file_count="multiple")
 
-    go.click(process, [url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe],
+    go.click(process, [url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe, thumbnails],
              [log_box, preview, files])
 
 if __name__ == "__main__":

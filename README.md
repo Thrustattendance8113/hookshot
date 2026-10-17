@@ -9,6 +9,7 @@ Hookshot watches a long video or a multi-hour stream, finds the moments most lik
 - **Local AI judge** (Qwen3 via Ollama) that grades the hook, emotion, payoff and brand safety, and writes titles and hashtags
 - **Auto layouts:** follows the speaker's face, or stacks a streamer's facecam over the gameplay
 - **TikTok-style word-by-word captions** and an on-screen hook title
+- **Thumbnails for every clip:** 3 vertical covers plus a YouTube thumbnail, built from the most expressive frame, with the person cut out and bold text
 - **Built for long streams:** a 4-hour VOD takes about 16 minutes on an RTX-class GPU
 
 ---
@@ -29,7 +30,7 @@ Hookshot watches a long video or a multi-hour stream, finds the moments most lik
 2. **Double-click `setup.bat`.** It installs and configures everything for you:
    - [FFmpeg](https://ffmpeg.org/) (video processing), [uv](https://github.com/astral-sh/uv) (Python manager), [Deno](https://deno.com/) (needed by the YouTube downloader) and [Ollama](https://ollama.com/) (runs the local AI), all through `winget`
    - A private Python 3.12 environment inside the Hookshot folder, so nothing else on your PC is touched
-   - The Whisper speech model (~1.6 GB) and the Qwen3 8B AI model (~5 GB)
+   - The Whisper speech model (~1.6 GB), the Qwen3 8B AI model (~5 GB) and the face detection + person cutout models (~175 MB)
    - CUDA libraries if an NVIDIA GPU is found
 
    If Windows asks for permission to install something, click **Yes**.
@@ -55,6 +56,7 @@ Hookshot watches a long video or a multi-hour stream, finds the moments most lik
 | Word-by-word captions | Burn in TikTok-style captions |
 | Hook title at start | On-screen hook text for the first 3 seconds |
 | Brand-safe scoring | Lower scores for slurs and explicit content that platforms limit |
+| Thumbnails | Make 3 vertical covers and a YouTube thumbnail for each clip |
 | Speech model | `large-v3-turbo` (fast, default) or `large-v3` (most accurate, about 3x slower) |
 | Ollama model | Any Ollama model; `qwen3:8b` is the tested default |
 
@@ -62,6 +64,8 @@ You can also paste a **local video file path** instead of a link.
 
 **Output** is saved in `jobs/<video id>/clips_<date-time>/`:
 - `01_<title>.mp4` and so on: 1080×1920 H.264, ready to upload
+- `01_<title>_cover1.jpg` … `_cover3.jpg`: 1080×1920 covers for Shorts / TikTok / Reels, from three different moments
+- `01_<title>_youtube.jpg`: a 1280×720 YouTube thumbnail
 - `post_captions.txt`: a title, a credit line and hashtags for each clip, ready to paste
 - `clips.json`: timestamps, Virality Scores, the score for each signal, the reasoning and the runners-up
 
@@ -71,7 +75,12 @@ Downloads and transcripts are cached, so a second run on the same video with dif
 ```bat
 .venv\Scripts\python.exe -m clipper "https://www.youtube.com/watch?v=..." -n 5 --min 15 --max 60
 ```
-Options: `--layout auto|track|stack|fit`, `--no-captions`, `--no-hook`, `--allow-unsafe`, `--whisper large-v3`, `--llm <ollama model>`.
+Options: `--layout auto|track|stack|fit`, `--no-captions`, `--no-hook`, `--no-thumbnails`, `--allow-unsafe`, `--whisper large-v3`, `--llm <ollama model>`.
+
+Make thumbnails with your own text for any video file:
+```bat
+.venv\Scripts\python.exe -m clipper.thumbnail "jobs\...\01_my-clip.mp4" --text "HE DID WHAT"
+```
 
 ---
 
@@ -113,6 +122,16 @@ Options: `--layout auto|track|stack|fit`, `--no-captions`, `--no-hook`, `--allow
 
 ---
 
+## 🖼️ Thumbnails
+
+For each clip Hookshot:
+1. **Picks the frame.** It samples the clip 4 times a second and scores each frame on face size, sharpness, how loud that moment is (reactions mean expressive faces), how frontal the face is, and exposure. The three best moments, at least 1.5 s apart, become the three covers.
+2. **Cuts the person out** with [U²-Net human segmentation](https://github.com/xuebinqin/U-2-Net) running locally, then adds a white sticker outline and a soft shadow over a darkened, blurred background.
+3. **Frames it for each format.** On the covers the face sits in the upper third, so the text stays clear of TikTok's buttons. On the YouTube thumbnail the face goes on one side and the text on the other. When a streamer's webcam is stuck in a corner, the person is cut out and placed big and centered on a blurred version of the scene.
+4. **Adds text.** The AI judge writes 2–4 punchy words (e.g. `HE DID WHAT`), set in Arial Black with a thick outline, with the key word in yellow.
+
+---
+
 ## 🛠️ Troubleshooting
 
 | Problem | Fix |
@@ -142,7 +161,7 @@ Hookshot is a tool. What you post is on you.
 - Downloading from YouTube may be against YouTube's Terms of Service. Use content you have rights or permission to use.
 
 ## 🙏 Built with
-[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [Ollama](https://ollama.com/) · [Qwen3](https://github.com/QwenLM/Qwen3) · [OpenCV](https://opencv.org/) + [YuNet](https://github.com/opencv/opencv_zoo) · [VADER](https://github.com/cjhutto/vaderSentiment) · [FFmpeg](https://ffmpeg.org/) · [Gradio](https://www.gradio.app/)
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [Ollama](https://ollama.com/) · [Qwen3](https://github.com/QwenLM/Qwen3) · [OpenCV](https://opencv.org/) + [YuNet](https://github.com/opencv/opencv_zoo) · [U²-Net](https://github.com/xuebinqin/U-2-Net) via [rembg's model release](https://github.com/danielgatis/rembg) · [VADER](https://github.com/cjhutto/vaderSentiment) · [FFmpeg](https://ffmpeg.org/) · [Gradio](https://www.gradio.app/)
 
 ## 📄 License
 [MIT](LICENSE). Models and tools that are downloaded during setup keep their own licenses.

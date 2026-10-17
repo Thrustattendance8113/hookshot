@@ -12,12 +12,13 @@ def main():
     ap.add_argument("--layout", choices=["auto", "track", "stack", "fit"], default="auto")
     ap.add_argument("--no-captions", action="store_true")
     ap.add_argument("--no-hook", action="store_true")
+    ap.add_argument("--no-thumbnails", action="store_true")
     ap.add_argument("--allow-unsafe", action="store_true", help="don't penalize slurs / explicit content")
     ap.add_argument("--whisper", default="large-v3-turbo", help="Whisper model (large-v3-turbo, large-v3, medium)")
     ap.add_argument("--llm", default="qwen3:8b", help="Ollama model used to pick clips")
     a = ap.parse_args()
     run(a.url, a.clips, a.min, a.max, a.layout, not a.no_captions, not a.no_hook, a.whisper, a.llm,
-        not a.allow_unsafe)
+        not a.allow_unsafe, not a.no_thumbnails)
 
 
 if __name__ == "__main__":

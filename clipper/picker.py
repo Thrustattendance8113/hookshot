@@ -16,6 +16,7 @@ class Clip:
     end: float
     title: str
     hook: str = ""  # on-screen hook text for the first seconds
+    thumb_text: str = ""  # 2-4 words for the thumbnail
     reason: str = ""  # the LLM's one-line take
     reasoning: str = ""  # "Score: 88/100 - Strong question hook, ..."
     hashtags: list = field(default_factory=list)
@@ -57,10 +58,11 @@ RUBRIC_SCHEMA = {
         "brand_safe": {"type": "integer"},
         "title": {"type": "string"},
         "hook_text": {"type": "string"},
+        "thumbnail_text": {"type": "string"},
         "reason": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["hook", "emotion", "payoff", "standalone", "brand_safe", "title", "hook_text", "reason", "hashtags"],
+    "required": ["hook", "emotion", "payoff", "standalone", "brand_safe", "title", "hook_text", "thumbnail_text", "reason", "hashtags"],
 }
 
 SYSTEM = ("You are a ruthless short-form video editor who has reviewed thousands of TikToks, YouTube Shorts and Reels. "
@@ -87,6 +89,8 @@ Sponsor reads, intros, outros, housekeeping and filler get 0-2 on everything.
 Also write:
 - title: catchy, curiosity-driven, max 60 characters, no quotes or emojis. It must describe what happens in THIS clip specifically. Keep it platform-safe: no slurs or explicit words, even if the clip has them
 - hook_text: on-screen text for the opening, max 8 words, makes people want to keep watching
+- thumbnail_text: 2-4 punchy words for the thumbnail that create curiosity (e.g. "THEY DID WHAT", "WORST MISTAKE EVER"); platform-safe
+In the title, hook_text and thumbnail_text, never guess anyone's gender: use the creator's name, "they", or no pronoun.
 - reason: one short sentence on why it will or won't perform
 - hashtags: 3-5 relevant hashtags"""
 
@@ -131,6 +135,7 @@ def to_clip(c: Candidate, scorer: Scorer) -> Clip:
     return Clip(
         start=max(0.0, c.start - 0.1), end=c.end + 0.35, title=title,
         hook=str(llm.get("hook_text", "")).strip().strip('"')[:60],
+        thumb_text=str(llm.get("thumbnail_text", "")).strip().strip('"')[:40],
         reason=str(llm.get("reason", "")).strip(),
         reasoning=explain(c),
         hashtags=[("#" + str(h).lstrip("#").replace(" ", "")) for h in llm.get("hashtags", [])][:5],
