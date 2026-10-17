@@ -12,6 +12,8 @@ os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
 import gradio as gr  # noqa: E402
 
 from clipper.pipeline import run
+from clipper.publish import ui as post_queue
+from clipper.publish import worker as post_worker
 from clipper.utils import JOBS_DIR, fmt_time
 
 LABELS = [("hook", "Hook (first 3s)"), ("emotion", "Emotion"), ("keywords", "Keywords"),
@@ -151,35 +153,40 @@ def process(url, num_clips, min_len, max_len, layout, captions, hook, whisper_mo
 with gr.Blocks(title="Hookshot") as demo:
     gr.Markdown("# Hookshot\nPaste a YouTube link. Every 15-60s segment is scored on **hook strength**, "
                 "**emotion**, **keyword density** and **dead air**, then a local AI judges the best ones. "
-                "Everything runs on your PC for free.")
-    with gr.Row():
-        url = gr.Textbox(label="YouTube link (or local video path)", placeholder="https://www.youtube.com/watch?v=...", scale=4)
-        go = gr.Button("Find clips", variant="primary", scale=1)
-    with gr.Accordion("Settings", open=False):
+                "Everything runs on your PC for free. Approve clips in **Post queue** to publish them on a schedule.")
+    with gr.Tab("Make clips"):
         with gr.Row():
-            num_clips = gr.Slider(1, 15, value=5, step=1, label="Number of clips")
-            min_len = gr.Slider(5, 90, value=15, step=1, label="Min length (s)")
-            max_len = gr.Slider(10, 180, value=60, step=1, label="Max length (s)")
-        with gr.Row():
-            layout = gr.Dropdown(["auto", "track", "stack", "fit"], value="auto", label="Layout",
-                                 info="auto picks: track = follow face, stack = facecam over gameplay, fit = full frame + blur")
-            captions = gr.Checkbox(value=True, label="Word-by-word captions")
-            hook = gr.Checkbox(value=True, label="Hook title at start")
-            brand_safe = gr.Checkbox(value=True, label="Brand-safe scoring",
-                                     info="Lower scores for slurs / explicit content that platforms limit")
-            thumbnails = gr.Checkbox(value=True, label="Thumbnails",
-                                     info="3 vertical covers + a YouTube thumbnail per clip")
-        with gr.Row():
-            whisper_model = gr.Dropdown(["large-v3-turbo", "large-v3", "medium"], value="large-v3-turbo",
-                                        label="Speech model", info="large-v3 = most accurate, about 3x slower")
-            llm_model = gr.Textbox(value="qwen3:8b", label="Ollama model for judging clips")
-    log_box = gr.Textbox(label="Progress", lines=10, max_lines=10, autoscroll=True)
-    preview = gr.HTML()
-    files = gr.File(label="Download", file_count="multiple")
+            url = gr.Textbox(label="YouTube link (or local video path)", placeholder="https://www.youtube.com/watch?v=...", scale=4)
+            go = gr.Button("Find clips", variant="primary", scale=1)
+        with gr.Accordion("Settings", open=False):
+            with gr.Row():
+                num_clips = gr.Slider(1, 15, value=5, step=1, label="Number of clips")
+                min_len = gr.Slider(5, 90, value=15, step=1, label="Min length (s)")
+                max_len = gr.Slider(10, 180, value=60, step=1, label="Max length (s)")
+            with gr.Row():
+                layout = gr.Dropdown(["auto", "track", "stack", "fit"], value="auto", label="Layout",
+                                     info="auto picks: track = follow face, stack = facecam over gameplay, fit = full frame + blur")
+                captions = gr.Checkbox(value=True, label="Word-by-word captions")
+                hook = gr.Checkbox(value=True, label="Hook title at start")
+                brand_safe = gr.Checkbox(value=True, label="Brand-safe scoring",
+                                         info="Lower scores for slurs / explicit content that platforms limit")
+                thumbnails = gr.Checkbox(value=True, label="Thumbnails",
+                                         info="3 vertical covers + a YouTube thumbnail per clip")
+            with gr.Row():
+                whisper_model = gr.Dropdown(["large-v3-turbo", "large-v3", "medium"], value="large-v3-turbo",
+                                            label="Speech model", info="large-v3 = most accurate, about 3x slower")
+                llm_model = gr.Textbox(value="qwen3:8b", label="Ollama model for judging clips")
+        log_box = gr.Textbox(label="Progress", lines=10, max_lines=10, autoscroll=True)
+        preview = gr.HTML()
+        files = gr.File(label="Download", file_count="multiple")
 
-    go.click(process, [url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe, thumbnails],
-             [log_box, preview, files])
+        go.click(process, [url, num_clips, min_len, max_len, layout, captions, hook, whisper_model, llm_model, brand_safe, thumbnails],
+                 [log_box, preview, files])
+
+    with gr.Tab("Post queue"):
+        post_queue.build()
 
 if __name__ == "__main__":
     JOBS_DIR.mkdir(exist_ok=True)
+    post_worker.start()  # uploads approved clips in the background
     demo.queue().launch(inbrowser="--no-browser" not in sys.argv, allowed_paths=[str(JOBS_DIR)])

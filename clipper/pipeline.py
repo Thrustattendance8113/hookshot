@@ -73,5 +73,12 @@ def run(url: str, num_clips: int = 5, min_len: float = 15, max_len: float = 60, 
         posts.append(f"=== {Path(r['file']).name} (Virality {r['virality']}/100) ===\n{r['title']}\n\n"
                      f"{credit}\n{' '.join(r['hashtags'])}\n")
     (out_dir / "post_captions.txt").write_text("\n".join(posts), encoding="utf-8")
+    try:
+        from .publish import store as post_queue
+        n = post_queue.add_clips(results, src.uploader, src.url)
+        if n:
+            log(f"Added {n} clip{'s' if n != 1 else ''} to the Post queue for review")
+    except Exception as e:  # posting is optional; never fail a render over it
+        log(f"(couldn't add clips to the Post queue: {e})")
     log(f"Done in {(time.time() - t0) / 60:.1f} min -> {out_dir}")
     return results, others, out_dir

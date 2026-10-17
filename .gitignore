@@ -13,3 +13,8 @@ models/
 
 # local launchers from before the rename
 Start Viral Clipper.bat
+
+# posting: queue/settings and OAuth credentials + tokens (never commit these)
+data/
+secrets/
+client_secret*.json

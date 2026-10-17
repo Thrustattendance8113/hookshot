@@ -9,6 +9,7 @@ Hookshot watches a long video or a multi-hour stream, finds the moments most lik
 - **Local AI judge** (Qwen3 via Ollama) that grades the hook, emotion, payoff and brand safety, and writes titles and hashtags
 - **Auto layouts:** follows the speaker's face, or stacks a streamer's facecam over the gameplay
 - **TikTok-style word-by-word captions** and an on-screen hook title
+- **Post queue with auto-posting:** approve clips and they publish to YouTube Shorts (and TikTok) at your daily time slots
 - **Thumbnails for every clip:** 3 vertical covers plus a YouTube thumbnail, built from the most expressive frame, with the person cut out and bold text
 - **Built for long streams:** a 4-hour VOD takes about 16 minutes on an RTX-class GPU
 
@@ -119,6 +120,31 @@ Make thumbnails with your own text for any video file:
 | `fit` | Anything without faces | Whole frame on a blurred, darkened background |
 
 `auto` picks one for each clip using [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detection. It tells a webcam overlay (bottom or corner of the frame) apart from a real on-camera speaker.
+
+---
+
+## 📤 Auto-posting (Post queue)
+
+Every rendered clip lands in the **Post queue** tab for review. Edit the title and description, pick platforms, then:
+- **Approve → next slot**: the clip takes the next free daily slot (default **9:00 AM, 1:00 PM and 7:00 PM** in your time zone; change them under *Accounts & schedule → Schedule*)
+- **Post now**: goes live in about 2 minutes
+- **Skip**: stays out of the queue (you can restore it later)
+
+Use **Import clips from earlier runs** to queue clips you made before this feature existed.
+
+### YouTube Shorts setup (one time)
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create a project and enable **YouTube Data API v3**.
+2. **Google Auth Platform → Audience → Publish app**, so it's *In production*. (In *Testing*, Google expires your sign-in every 7 days. You don't need Google's verification for personal use.)
+3. **Clients → Create client → Desktop app**, then download the JSON.
+4. In Hookshot: **Post queue → Accounts & schedule → YouTube**, load the JSON and click **Connect YouTube**. Sign in with the channel's Google account. On the "Google hasn't verified this app" screen, choose *Advanced → Go to …* (it's your own app).
+
+Approved clips upload right away as private videos with a scheduled publish time, and **YouTube makes them public at the slot time**, so your PC doesn't need to be on then. The API allows 100 uploads a day. Your credentials stay in `secrets/` and the queue in `data/`; both are gitignored, so they never end up on GitHub.
+
+### TikTok (optional)
+1. Create an app at [TikTok for Developers](https://developers.tiktok.com/apps). Add **Login Kit** (Desktop) and the **Content Posting API** with the `video.publish` scope, and register the redirect URI `http://localhost:8765/callback/`.
+2. In Hookshot: **Post queue → Accounts & schedule → TikTok**, paste the client key and secret, then click **Connect TikTok**.
+
+Until TikTok audits your app, posts are **private (only you can see them)** and the TikTok account has to be private; this is TikTok's rule for unaudited apps. TikTok's API can't schedule, so **Hookshot must be running at the slot time** for TikTok posts (late posts go out as soon as it starts again).
 
 ---
 
