@@ -69,6 +69,7 @@ if errorlevel 1 (
 echo.
 echo [4/6] Speech model (Whisper large-v3-turbo, about 1.6 GB, one time)...
 set HF_HUB_DISABLE_SYMLINKS_WARNING=1
+set HF_HUB_DISABLE_TELEMETRY=1
 ".venv\Scripts\python.exe" -c "from faster_whisper import download_model; download_model('large-v3-turbo')" || goto :fail
 
 echo.

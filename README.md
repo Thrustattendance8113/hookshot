@@ -160,8 +160,13 @@ Hookshot is a tool. What you post is on you.
 - **Always credit the creator.** `post_captions.txt` includes a credit line for every clip.
 - Downloading from YouTube may be against YouTube's Terms of Service. Use content you have rights or permission to use.
 
+By using Hookshot you agree to the [Terms of Service](TERMS_OF_SERVICE.md).
+
+## 🔒 Privacy
+Hookshot collects **nothing**: no accounts, no analytics, no telemetry, and no uploads. Your videos, transcripts and clips never leave your computer, and the optional analytics in the libraries it uses are switched off. It only goes online to download the videos you ask for and its open-source models. Details are in the [Privacy Policy](PRIVACY_POLICY.md).
+
 ## 🙏 Built with
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [Ollama](https://ollama.com/) · [Qwen3](https://github.com/QwenLM/Qwen3) · [OpenCV](https://opencv.org/) + [YuNet](https://github.com/opencv/opencv_zoo) · [U²-Net](https://github.com/xuebinqin/U-2-Net) via [rembg's model release](https://github.com/danielgatis/rembg) · [VADER](https://github.com/cjhutto/vaderSentiment) · [FFmpeg](https://ffmpeg.org/) · [Gradio](https://www.gradio.app/)
 
 ## 📄 License
-[MIT](LICENSE). Models and tools that are downloaded during setup keep their own licenses.
+[MIT](LICENSE). Models and tools that are downloaded during setup keep their own licenses. See also the [Terms of Service](TERMS_OF_SERVICE.md) and the [Privacy Policy](PRIVACY_POLICY.md).

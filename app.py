@@ -1,11 +1,15 @@
 import html
+import os
 import sys
 import threading
 import time
 import traceback
 from urllib.parse import quote
 
-import gradio as gr
+# Hookshot collects nothing (see PRIVACY_POLICY.md); Gradio would otherwise send anonymous usage analytics
+os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
+
+import gradio as gr  # noqa: E402
 
 from clipper.pipeline import run
 from clipper.utils import JOBS_DIR, fmt_time
