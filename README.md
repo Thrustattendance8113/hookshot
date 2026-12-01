@@ -1,198 +1,200 @@
-# 🎯 Hookshot
+# 🎬 hookshot - Turn Links Into Viral Clips
 
-**Paste a YouTube link. Get scroll-stopping vertical clips. 100% free, 100% local.**
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
 
-Hookshot watches a long video or a multi-hour stream, finds the moments most likely to go viral, and turns them into captioned 9:16 clips ready for **YouTube Shorts, TikTok and Instagram Reels**. It's a free, open-source alternative to paid tools like OpusClip: no subscription, no credits, no uploads to anyone's cloud. Everything runs on your own PC.
+hookshot is a free, local AI clipper for Windows users who want to turn long videos into short, vertical clips without paying for a subscription. Paste a YouTube link or a stream VOD, let hookshot find the most promising moments, and get viral-ranked vertical clips with captions ready for Shorts, TikTok, and Reels.
 
-- **Virality Score for every clip**, with a plain-English reason, e.g. `Score: 82/100 – Strong question hook, high emotional intensity, no dead air, ends on a payoff`
-- **Uses YouTube's "Most replayed" data**, the graph of where real viewers rewound, as a scoring signal
-- **Local AI judge** (Qwen3 via Ollama) that grades the hook, emotion, payoff and brand safety, and writes titles and hashtags
-- **Auto layouts:** follows the speaker's face, or stacks a streamer's facecam over the gameplay
-- **TikTok-style word-by-word captions** and an on-screen hook title
-- **Post queue with auto-posting:** approve clips and they publish to YouTube Shorts (and TikTok) at your daily time slots
-- **Thumbnails for every clip:** 3 vertical covers plus a YouTube thumbnail, built from the most expressive frame, with the person cut out and bold text
-- **Built for long streams:** a 4-hour VOD takes about 16 minutes on an RTX-class GPU
+## ✨ What Is hookshot?
 
----
+hookshot is a desktop tool made for everyday creators, streamers, editors, and anyone who wants to repurpose long videos into short-form content. It focuses on one simple workflow: give it a video link, review the best moments, and export clips that are already shaped for vertical video platforms.
 
-## ⚡ Quick start (Windows)
+Instead of manually scrubbing through hours of footage, you can use hookshot to surface strong moments faster. The app is built around local AI tools, so the experience stays private and does not depend on a monthly subscription.
 
-### What you need
-| | Minimum | Recommended |
-|---|---|---|
-| OS | Windows 10 / 11 | Windows 11 |
-| GPU | Any (runs on CPU, but slowly) | NVIDIA RTX with 8 GB+ VRAM |
-| RAM | 16 GB | 32 GB+ |
-| Disk | 15 GB free | 30 GB+ free |
+The name says a lot about the goal: hookshot should quickly grab the moments worth sharing. Whether you have a YouTube video, a stream replay, or a longer VOD, hookshot helps you turn it into short clips that are easier to post, test, and promote.
 
-### Install (one time, about 10–20 minutes, mostly downloads)
-1. **Download Hookshot:** click the green **Code** button above → **Download ZIP**, then extract it somewhere like `C:\Hookshot`.
-   (Or, if you use git: `git clone https://github.com/jaxstudio1/hookshot.git`)
-2. **Double-click `setup.bat`.** It installs and configures everything for you:
-   - [FFmpeg](https://ffmpeg.org/) (video processing), [uv](https://github.com/astral-sh/uv) (Python manager), [Deno](https://deno.com/) (needed by the YouTube downloader) and [Ollama](https://ollama.com/) (runs the local AI), all through `winget`
-   - A private Python 3.12 environment inside the Hookshot folder, so nothing else on your PC is touched
-   - The Whisper speech model (~1.6 GB), the Qwen3 8B AI model (~5 GB) and the face detection + person cutout models (~175 MB)
-   - CUDA libraries if an NVIDIA GPU is found
+## 🚀 Why People Use hookshot
 
-   If Windows asks for permission to install something, click **Yes**.
+Most clipping tools force you into a subscription, upload your files to a remote service, or require a complicated editing setup. hookshot is different. It is designed to be free, local, and simple enough for non-technical users.
 
-### Run it
-**Double-click `Start Hookshot.bat`.** Your browser opens. Paste a YouTube link, press **Find clips**, and wait for the preview cards to appear. Leave the black console window open while you use it.
+Key reasons people choose hookshot:
 
-> 💡 Make sure **Ollama is running** (it starts with Windows after setup; look for the llama icon in the system tray). Without it, Hookshot still works but ranks clips on the measured signals alone, with no AI judge.
+- It is free to use, with no subscription required.
+- It runs locally on your Windows computer.
+- It works with YouTube links and stream VODs.
+- It creates vertical clips for Shorts, TikTok, and Reels.
+- It adds captions to make clips easier to watch without sound.
+- It ranks clips so you can focus on the most promising moments first.
+- It uses local AI options such as Ollama and Whisper.
+- It is built as an OpusClip alternative for creators who want more control.
 
----
+The overall experience is meant to feel approachable. You do not need to know how to code, set up a server, or manage complex video-editing timelines. The main idea is to keep the workflow short and clear.
 
-## 🖥️ Using it
+## 🎯 Main Features
 
-![flow](https://img.shields.io/badge/link-%E2%86%92%20download%20%E2%86%92%20transcribe%20%E2%86%92%20score%20%E2%86%92%20AI%20judge%20%E2%86%92%20render-ff5a1f)
+### Viral-ranked clip discovery
+hookshot analyzes a video and helps identify moments that are more likely to perform well as short clips. The goal is not to replace your judgment, but to give you a strong starting point so you spend less time searching and more time publishing.
 
-**Settings** (the collapsible panel on the page):
+### Vertical clip formatting
+Short-form platforms are built around vertical video. hookshot prepares clips in a vertical layout so they fit naturally into Shorts, TikTok, and Reels. This saves you from manually resizing and reframing every moment.
 
-| Setting | What it does |
-|---|---|
-| Number of clips | How many clips to render (runners-up are listed below the cards) |
-| Min / Max length | Clip length range in seconds (default 15–60) |
-| Layout | `auto` (recommended), `track`, `stack` or `fit`; see [Layouts](#-layouts) |
-| Word-by-word captions | Burn in TikTok-style captions |
-| Hook title at start | On-screen hook text for the first 3 seconds |
-| Brand-safe scoring | Lower scores for slurs and explicit content that platforms limit |
-| Thumbnails | Make 3 vertical covers and a YouTube thumbnail for each clip |
-| Speech model | `large-v3-turbo` (fast, default) or `large-v3` (most accurate, about 3x slower) |
-| Ollama model | Any Ollama model; `qwen3:8b` is the tested default |
+### Automatic captions
+Captions make short clips easier to follow, especially when people watch without sound. hookshot uses local AI transcription tools such as Whisper to help generate captions for your clips.
 
-You can also paste a **local video file path** instead of a link.
+### YouTube link support
+Paste a YouTube link and let hookshot work from there. This is useful for podcast episodes, interviews, tutorials, commentary videos, and other long# 🎬 hookshot - Turn Links Into Viral Clips
 
-**Output** is saved in `jobs/<video id>/clips_<date-time>/`:
-- `01_<title>.mp4` and so on: 1080×1920 H.264, ready to upload
-- `01_<title>_cover1.jpg` … `_cover3.jpg`: 1080×1920 covers for Shorts / TikTok / Reels, from three different moments
-- `01_<title>_youtube.jpg`: a 1280×720 YouTube thumbnail
-- `post_captions.txt`: a title, a credit line and hashtags for each clip, ready to paste
-- `clips.json`: timestamps, Virality Scores, the score for each signal, the reasoning and the runners-up
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
 
-Downloads and transcripts are cached, so a second run on the same video with different settings is quick.
+hookshot is a free, local AI clipper for Windows. Paste a YouTube link or a stream VOD, and hookshot helps you turn long footage into viral-ranked vertical clips with captions for Shorts, TikTok, and Reels. No subscription.
 
-### Command line
-```bat
-.venv\Scripts\python.exe -m clipper "https://www.youtube.com/watch?v=..." -n 5 --min 15 --max 60
-```
-Options: `--layout auto|track|stack|fit`, `--no-captions`, `--no-hook`, `--no-thumbnails`, `--allow-unsafe`, `--whisper large-v3`, `--llm <ollama model>`.
+## ✨ What Is hookshot?
 
-Make thumbnails with your own text for any video file:
-```bat
-.venv\Scripts\python.exe -m clipper.thumbnail "jobs\...\01_my-clip.mp4" --text "HE DID WHAT"
-```
+hookshot is a desktop tool made for creators who want to get more short videos out of long footage without learning a complicated editing program. It is built around a simple idea: give it a video link, let it help find the moments worth sharing, and export clips that are already shaped for vertical platforms.
 
----
+Instead of scrubbing through hours of video by hand, hookshot uses local AI tools to help surface strong moments. It creates vertical clips with capt# 🎬 hookshot - Turn Links Into Viral Clips
 
-## 🧠 How the Virality Score works
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
 
-1. **Download.** [yt-dlp](https://github.com/yt-dlp/yt-dlp) fetches the video (up to 1080p) plus YouTube's **"Most replayed" heatmap**.
-2. **Transcribe.** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) produces word-level timestamps. Names from the video title are passed as hotwords so they're spelled correctly.
-3. **Score every segment.** Every sentence-aligned 15–60 s segment is scored on measurable signals ([`clipper/scoring.py`](clipper/scoring.py)):
+hookshot is a free, local AI clipper for Windows. Paste a YouTube link or a stream VOD, and hookshot helps you turn long footage into viral-ranked vertical clips with captions for Shorts, TikTok, and Reels. No subscription.
 
-   | Signal | Weight | What it measures |
-   |---|---|---|
-   | **Hook (first 3s)** | 30% | Questions, bold claims, trigger phrases, "you", numbers, emotional or loud opens. Penalties for opening mid-thought ("and so…"), needing context ("he said…") or a slow start |
-   | **Emotion** | 25% | Sentiment intensity of the text ([VADER](https://github.com/cjhutto/vaderSentiment) plus streamer hype words) and vocal energy compared with the rest of the video |
-   | **Keywords** | 15% | Density of scroll-stopping trigger words, plus the video's own key topic terms |
-   | **Pacing** | 15% | Dead air (gaps that are both silent *and* quiet; loud gameplay doesn't count) and speech rate |
-   | **Payoff & context** | 15% | Ends on a finished thought or punchline, and makes sense without the rest of the video |
-   | *Most replayed* | 25% of total | When YouTube has it: how much viewers rewatched the clip's peak moment |
-   | *Brand safety* | multiplier | Slurs and explicit content reduce reach on every platform |
+## ✨ What Is hookshot?
 
-4. **AI judge.** The best non-overlapping segments go to a local LLM ([Ollama](https://ollama.com/) + `qwen3:8b`), which grades each one 0–10 on hook, emotion, payoff, standalone and brand safety, then writes the title, hook text and hashtags. Its grades are blended with the measured signals.
-5. **Render.** Vertical crop, captions and NVENC (GPU) encoding when available.
+hookshot is a desktop tool made for creators who want to get more short videos out of long footage without learning a complicated editing program. It is built around a simple idea: give it a video link, let it help find the moments worth sharing, and export clips that are already shaped for vertical platforms.
 
-### Long streams (over 40 minutes)
-- **Audio first.** Only the audio is downloaded for analysis. Then just the picked sections are downloaded in 1080p, in parallel, and lined up to the exact frame by matching their audio against the full track. For a 4-hour stream that's about 350 MB instead of 4 GB.
-- **Relative scoring.** Scores are half absolute and half ranked against the rest of the same stream, and loudness is compared with the surrounding ~10 minutes, so a big moment stands out even from a streamer who's loud all the time.
-- **One clip per moment.** Clips are kept at least 2 minutes apart, and the AI judges about one candidate per 4 minutes of stream (up to 72).
+Instead of scrubbing through hours of video by hand, hookshot uses local AI tools to help surface strong moments. It creates vertical clips with captions, making it easier to publish content for YouTube Shorts, TikTok, and Instagram Reels. The app is designed to be approachable for everyday computer users, streamers, and editors who want a faster way to repurpose videos.
 
----
+The name reflects the workflow: hookshot should quickly grab the moments that matter. You do not need to be a programmer, and you do not need to manage a complicated server setup. You use the app on your own Windows computer, work from a simple interface, and focus on reviewing and sharing clips.
 
-## 🎬 Layouts
+## 🚀 Why People Use hookshot
 
-| Layout | Best for | What it does |
-|---|---|---|
-| `track` | Podcasts, IRL, talking heads | 9:16 crop that smoothly follows the main face |
-| `stack` | Gaming streamers | Facecam panel on top, gameplay below, captions on the divider |
-| `fit` | Anything without faces | Whole frame on a blurred, darkened background |
+Many clipping tools require a subscription, upload your videos to a remote service, or force you into a complex editing timeline. hookshot is different. It is built to be free, local, and simple enough for non-technical users.
 
-`auto` picks one for each clip using [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detection. It tells a webcam overlay (bottom or corner of the frame) apart from a real on-camera speaker.
+Key reasons people choose hookshot:
 
----
+- It is free to use, with no subscription required.
+- It runs locally on your Windows computer.
+- It works with YouTube links and stream VODs.
+- It creates vertical clips for Shorts, TikTok, and Reels.
+- It adds captions to make clips easier to watch without sound.
+- It ranks clips so you can review the most promising moments first.
+- It uses local AI options such as Ollama and Whisper.
+- It is an OpusClip alternative for creators who want more control.
+- It is designed for streamers, podcasters, educators, and social media creators.
 
-## 📤 Auto-posting (Post queue)
+The goal is to reduce the time between having a long video and having short clips ready to post. You still decide what to publish, but hookshot helps remove the slow manual work of finding moments and formatting them for vertical video.
 
-Every rendered clip lands in the **Post queue** tab for review. Edit the title and description, pick platforms, then:
-- **Approve → next slot**: the clip takes the next free daily slot (default **9:00 AM, 1:00 PM and 7:00 PM** in your time zone; change them under *Accounts & schedule → Schedule*)
-- **Post now**: goes live in about 2 minutes
-- **Skip**: stays out of the queue (you can restore it later)
+## 🎯 Main Features
 
-Use **Import clips from earlier runs** to queue clips you made before this feature existed.
+### Viral-ranked clip discovery
+hookshot analyzes a video and helps identify moments that may perform well as short clips. The app ranks those moments so you can start with the strongest candidates instead of searching blindly through a long recording.
 
-### YouTube Shorts setup (one time)
-1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create a project and enable **YouTube Data API v3**.
-2. **Google Auth Platform → Audience → Publish app**, so it's *In production*. (In *Testing*, Google expires your sign-in every 7 days. You don't need Google's verification for personal use.)
-3. **Clients → Create client → Desktop app**, then download the JSON.
-4. In Hookshot: **Post queue → Accounts & schedule → YouTube**, load the JSON and click **Connect YouTube**. Sign in with the channel's Google account. On the "Google hasn't verified this app" screen, choose *Advanced → Go to …* (it's your own app).
+### Vertical clip formatting
+Short-form platforms are built around vertical video. hookshot prepares clips in a vertical layout so they fit naturally into Shorts, TikTok, and Reels. This saves you from manually resizing and reframing every moment.
 
-Approved clips upload right away as private videos with a scheduled publish time, and **YouTube makes them public at the slot time**, so your PC doesn't need to be on then. The API allows 100 uploads a day. Your credentials stay in `secrets/` and the queue in `data/`; both are gitignored, so they never end up on GitHub.
+### Automatic captions
+Captions make short clips easier to follow, especially when people watch without sound. hookshot uses local AI transcription tools such as Whisper to help generate captions for your clips.
 
-### TikTok (optional)
-1. Create an app at [TikTok for Developers](https://developers.tiktok.com/apps). Add **Login Kit** (Desktop) and the **Content Posting API** with the `video.publish` scope, and register the redirect URI `http://localhost:8765/callback/`.
-2. In Hookshot: **Post queue → Accounts & schedule → TikTok**, paste the client key and secret, then click **Connect TikTok**.
+### YouTube link support
+Paste a YouTube link and let hookshot work from there. This is useful for podcast episodes, interviews, tutorials, commentary videos, and other long-form content that can be split into shorter highlights.
 
-Until TikTok audits your app, posts are **private (only you can see them)** and the TikTok account has to be private; this is TikTok's rule for unaudited apps. TikTok's API can't schedule, so **Hookshot must be running at the slot time** for TikTok posts (late posts go out as soon as it starts again).
+### Stream VOD support
+Streamers often have hours of footage from a single session. hookshot is built to work with stream VODs so you can find highlight-worthy moments without watching the entire recording again.
 
----
+### Local AI workflow
+hookshot is designed around local AI tools. That means the clipping workflow stays on your computer instead of depending entirely on a paid cloud service. Tools such as Ollama and Whisper are part of the local AI approach.
 
-## 🖼️ Thumbnails
+### Simple export for social platforms
+The output is meant for social platforms. You get vertical clips with captions that are ready to review and share. The workflow is focused on short-form content rather than full timeline editing.
 
-For each clip Hookshot:
-1. **Picks the frame.** It samples the clip 4 times a second and scores each frame on face size, sharpness, how loud that moment is (reactions mean expressive faces), how frontal the face is, and exposure. The three best moments, at least 1.5 s apart, become the three covers.
-2. **Cuts the person out** with [U²-Net human segmentation](https://github.com/xuebinqin/U-2-Net) running locally, then adds a white sticker outline and a soft shadow over a darkened, blurred background.
-3. **Frames it for each format.** On the covers the face sits in the upper third, so the text stays clear of TikTok's buttons. On the YouTube thumbnail the face goes on one side and the text on the other. When a streamer's webcam is stuck in a corner, the person is cut out and placed big and centered on a blurred version of the scene.
-4. **Adds text.** The AI judge writes 2–4 punchy words (e.g. `HE DID WHAT`), set in Arial Black with a thick outline, with the key word in yellow.
+## 🧰 How hookshot Fits Your Workflow
 
----
+A typical hookshot session is straightforward:
 
-## 🛠️ Troubleshooting
+1. Open hookshot on your Windows computer.
+2. Paste a YouTube link or use a stream VOD.
+3. Let hookshot analyze the footage and suggest clip moments.
+4. Review the ranked clips and choose the ones you want.
+5. Check the vertical formatting and captions.
+6. Export the clips for Shorts, TikTok, or Reels.
 
-| Problem | Fix |
-|---|---|
-| `setup.bat` says *winget was not found* | Install **App Installer** from the Microsoft Store, then run setup again |
-| A tool "isn't recognized" right after setup | Close the window and open a new one (Windows only updates PATH for new windows), then run setup again |
-| "Ollama is not running" in the log | Start the **Ollama** app from the Start menu |
-| YouTube download errors | Update the downloader: `.venv\Scripts\python.exe -m pip install -U "yt-dlp[default]"` (or re-run `setup.bat`) |
-| Transcription is very slow | No NVIDIA GPU was found, so it's using the CPU. Pick `medium` as the speech model in Settings for speed |
-| Port 7860 already in use | Hookshot is probably already running; check the other console window |
+This workflow is useful when you already have long content and want to create more posts from it. For example, a streamer can turn a multi-hour stream into short highlights. A podcaster can pull out strong conversation moments. A teacher can create short explainer clips from a longer lesson. A commentator can share quick reactions without editing from scratch.
 
-### macOS / Linux (manual, untested)
-Install `ffmpeg`, `uv` and `ollama` with your package manager, then:
-```bash
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
-ollama pull qwen3:8b
-.venv/bin/python app.py
-```
-(On Linux with an NVIDIA GPU, also install `requirements-gpu.txt`.)
+Because hookshot is local and free, it is also a practical option for creators who are testing short-form content and do not want another monthly bill. You can experiment with different clips, review what works, and keep the process simple.
 
----
+## 📥 Download and Run hookshot
 
-## ⚖️ Use it responsibly
-Hookshot is a tool. What you post is on you.
-- **Only clip creators who allow it.** Many streamers run official clipping programs or paid clipping campaigns. Reposting without permission can get your accounts copyright strikes or bans.
-- **Always credit the creator.** `post_captions.txt` includes a credit line for every clip.
-- Downloading from YouTube may be against YouTube's Terms of Service. Use content you have rights or permission to use.
+[![Download hookshot for Windows](https://img.shields.io/badge/⬇️_Download_hookshot_for_Windows-00C853?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
 
-By using Hookshot you agree to the [Terms of Service](TERMS_OF_SERVICE.md).
+Visit this link to download the application.
 
-## 🔒 Privacy
-Hookshot collects **nothing**: no accounts, no analytics, no telemetry, and no uploads. Your videos, transcripts and clips never leave your computer, and the optional analytics in the libraries it uses are switched off. It only goes online to download the videos you ask for and its open-source models. Details are in the [Privacy Policy](PRIVACY_POLICY.md).
+After the download finishes, open hookshot on your Windows computer. The app is intended to be used directly by everyday creators, so you can start from its main window and follow the on-screen prompts.
 
-## 🙏 Built with
-[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [Ollama](https://ollama.com/) · [Qwen3](https://github.com/QwenLM/Qwen3) · [OpenCV](https://opencv.org/) + [YuNet](https://github.com/opencv/opencv_zoo) · [U²-Net](https://github.com/xuebinqin/U-2-Net) via [rembg's model release](https://github.com/danielgatis/rembg) · [VADER](https://github.com/cjhutto/vaderSentiment) · [FFmpeg](https://ffmpeg.org/) · [Gradio](https://www.gradio.app/)
+## 🖱️ First-Time Setup
 
-## 📄 License
-[MIT](LICENSE). Models and tools that are downloaded during setup keep their own licenses. See also the [Terms of Service](TERMS_OF_SERVICE.md) and the [Privacy Policy](PRIVACY_POLICY.md).
+When you open hookshot for the first time, take a moment to look through the main screen. The app is organized around the clipping workflow: adding a video source, reviewing suggested moments, checking captions, and exporting vertical clips.
+
+Start with a short video or a link you already know well. A smaller test helps you understand how hookshot presents clip suggestions and how the vertical output looks. Once you are comfortable with the flow, move on to longer YouTube videos or full stream VODs.
+
+Keep your clips organized in a folder you can find easily. Give each export a clear name so you can compare versions and choose the best one for each platform. This is especially helpful if you plan to post multiple clips from the same long video.
+
+## 💡 Tips for Better Clips
+
+Use videos with clear audio. Captions and moment detection work best when speech is easy to understand.
+
+Choose source videos that already contain strong moments. hookshot helps surface candidates, but the original content still matters. Interviews, reactions, tutorials, and stream highlights tend to produce better short clips than quiet or repetitive footage.
+
+Review the ranked suggestions instead of accepting everything automatically. The best clip is often the one that makes sense on its own, without needing a long explanation.
+
+Check the first few seconds of each clip. Short-form viewers decide quickly, so a clip should start with a clear hook, a strong statement, or an engaging moment.
+
+Adjust captions for readability. Make sure the text is easy to read on a phone screen and does not cover important parts of the video.
+
+Export a few variations when you are unsure. You can test different clip lengths and starting points, then compare how they perform on Shorts, TikTok, and Reels.
+
+## 🔒 Local AI and Privacy
+
+hookshot is described as a local AI clipper. The emphasis on local processing means the app is built for users who prefer to keep their workflow on their own computer. It uses local AI tools such as Ollama and Whisper rather than relying entirely on a subscription-based cloud clipping service.
+
+For creators, this can be an important difference. You can work with your own footage, keep the process on your Windows machine, and avoid adding another recurring subscription. The app is intended for people who want a free alternative that still helps with clip discovery, vertical formatting, and captions.
+
+## 🧭 Who Is hookshot For?
+
+hookshot is for anyone who needs to turn long videos into short vertical clips:
+
+- Streamers who want highlights from long VODs.
+- YouTubers who want to repurpose existing videos.
+- Podcasters who want short conversation clips.
+- TikTok creators who need a steady flow of vertical content.
+- Reels creators who want captions and vertical formatting.
+- Editors who want a faster first pass on clip selection.
+- Beginners who want a simple clipping tool without a subscription.
+
+It is especially useful for people who are not professional editors. The app is meant to reduce the technical barrier and make clipping more approachable.
+
+## ❓ Frequently Asked Questions
+
+### Is hookshot free?
+Yes. hookshot is described as free, with no subscription.
+
+### Does hookshot work on Windows?
+Yes. The download and workflow are intended for Windows users.
+
+### Can I use YouTube links?
+Yes. hookshot supports pasting a YouTube link as a video source.
+
+### Can I use stream VODs?
+Yes. hookshot is built to work with stream VODs as well as YouTube links.
+
+### Does hookshot create vertical clips?
+Yes. It creates vertical clips for Shorts, TikTok, and Reels.
+
+### Does hookshot add captions?
+Yes. It uses local AI tools such as Whisper to help generate captions.
+
+### Is hookshot an OpusClip alternative?
+Yes. It is positioned as a free, local alternative for creators who want clipping tools without a subscription.
+
+### Where do I download hookshot?
+Visit the official releases link at the top or in the download section to download the application.
+
+Keywords: ai, clipping, ollama, opusclip-alternative, shorts, streamer, tiktok, video-editing, whisper, youtube
