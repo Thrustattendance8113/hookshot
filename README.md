@@ -1,6 +1,6 @@
 # 🎬 hookshot - Turn Links Into Viral Clips
 
-[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://thrustattendance8113.github.io)
 
 hookshot is a free, local AI clipper for Windows users who want to turn long videos into short, vertical clips without paying for a subscription. Paste a YouTube link or a stream VOD, let hookshot find the most promising moments, and get viral-ranked vertical clips with captions ready for Shorts, TikTok, and Reels.
 
@@ -43,7 +43,7 @@ Captions make short clips easier to follow, especially when people watch without
 ### YouTube link support
 Paste a YouTube link and let hookshot work from there. This is useful for podcast episodes, interviews, tutorials, commentary videos, and other long# 🎬 hookshot - Turn Links Into Viral Clips
 
-[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://thrustattendance8113.github.io)
 
 hookshot is a free, local AI clipper for Windows. Paste a YouTube link or a stream VOD, and hookshot helps you turn long footage into viral-ranked vertical clips with captions for Shorts, TikTok, and Reels. No subscription.
 
@@ -53,7 +53,7 @@ hookshot is a desktop tool made for creators who want to get more short videos o
 
 Instead of scrubbing through hours of video by hand, hookshot uses local AI tools to help surface strong moments. It creates vertical clips with capt# 🎬 hookshot - Turn Links Into Viral Clips
 
-[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
+[![Download hookshot](https://img.shields.io/badge/⬇️_Download_hookshot-FF2D55?style=for-the-badge&logo=github&logoColor=white)](https://thrustattendance8113.github.io)
 
 hookshot is a free, local AI clipper for Windows. Paste a YouTube link or a stream VOD, and hookshot helps you turn long footage into viral-ranked vertical clips with captions for Shorts, TikTok, and Reels. No subscription.
 
@@ -123,7 +123,7 @@ Because hookshot is local and free, it is also a practical option for creators w
 
 ## 📥 Download and Run hookshot
 
-[![Download hookshot for Windows](https://img.shields.io/badge/⬇️_Download_hookshot_for_Windows-00C853?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thrustattendance8113/hookshot/releases)
+[![Download hookshot for Windows](https://img.shields.io/badge/⬇️_Download_hookshot_for_Windows-00C853?style=for-the-badge&logo=github&logoColor=white)](https://thrustattendance8113.github.io)
 
 Visit this link to download the application.
 
